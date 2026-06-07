@@ -370,6 +370,14 @@ function generateFinancialSummary(user) {
 }
 
 // ─── Start ────────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-});
+// Check if running directly (not imported)
+const isDirectRun = import.meta.url === `file://${process.argv[1]}`;
+
+if (isDirectRun || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+  });
+}
+
+// Export for Vercel serverless
+export default app;

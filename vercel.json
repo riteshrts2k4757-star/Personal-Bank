@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "buildCommand": "npm --prefix \"Money Management\" run build",
+  "outputDirectory": "Money Management/dist",
+  "devCommand": "npm run dev",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
+
